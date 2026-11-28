@@ -37,8 +37,6 @@ All going well and assuming you filled in the Username an Password (you may have
 
 ![Password Filder](../assets/img/posts/2026/2026-06-19-Installing-Syncthing-on-a-laptop/Syncthing_login.webp)
 
-
-
 ## References
 
 - Syncthing's great [documention pages](https://docs.syncthing.net/index.html)
