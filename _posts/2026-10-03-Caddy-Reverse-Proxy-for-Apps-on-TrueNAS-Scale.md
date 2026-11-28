@@ -130,7 +130,7 @@ sudo nano Caddyfile
 }
 
 # Site block for root and all subdomains
-linuxhome.co.uk, *.example.com {
+example.com, *.example.com {
   import common
 
   # Required for Wildcard certs via Cloudflare DNS
