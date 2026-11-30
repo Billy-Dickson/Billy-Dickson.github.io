@@ -1,7 +1,7 @@
 ---
-title: Installing and setting up a Debian LXC container on Proxmox
+title: Installing and setting up a Home Debian LXC container on Proxmox
 date: 2026-11-13
-draft: true
+draft: false
 categories: [Homelab, Docker, LXC]
 tags: [homelab, docker, lxc]     # TAG names should always be lowercase
 image: 
@@ -126,10 +126,12 @@ Install UFW (Uncomplicated FireWall) on your Debian system.
 sudo apt install ufw
 ```
 
-Allow ssh access
+Allow ssh access access from internal networks only
 
 ```bash
-sudo ufw allow ssh
+sudo ufw allow from 192.168.0.0/16 proto tcp  to any port 22
+sudo ufw allow from 172.16.0.0/12 proto tcp to any port 22
+sudo ufw allow from 10.0.0.0/8 proto tcp to any port 22
 ```
 
 Start and enable ufw on boot.
@@ -147,13 +149,13 @@ sudo ufw status
 Your output should look something like this, depending on other services you've allowed.
 
 ```text
-sudo ufw status
 Status: active
 
 To                         Action      From
 --                         ------      ----
-22/tcp                     ALLOW       Anywhere                  
-22/tcp (v6)                ALLOW       Anywhere (v6)             
+22/tcp                     ALLOW       192.168.0.0/16            
+22/tcp                     ALLOW       172.16.0.0/12             
+22/tcp                     ALLOW       10.0.0.0/8                          
 ```
 
 As a tested for myself, I ran nmap from another linux host against this install.
@@ -177,3 +179,4 @@ Nmap done: 1 IP address (1 host up) scanned in 5.12 seconds
 - Linuxcontainers.org - [LXC Images](https://images.linuxcontainers.org/)
 - Container and virtualization tools - [Containers and Virtual Tools](https://linuxcontainers.org/)
 - 6 Must-Have [LXC Containers for Your Proxmox Homelab](https://proxmoxpulse.com/articles/proxmox-homelab-essential-lxc-containers/#container-5-jellyfin--self-hosted-media-server)
+- UFW Cheat Sheet - [RTSP Blog](https://blog.rtsp.us/ufw-uncomplicated-firewall-cheat-sheet-a9fe61933330)
