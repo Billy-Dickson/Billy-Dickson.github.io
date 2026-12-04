@@ -118,7 +118,43 @@ Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "02:00";
 ```
 
-## Install and setup UFW firewall
+## OS Security Hardening
+
+### Enforce SSH Key Authentication
+
+Create a specific key for your Hermes VM
+
+```bash
+cd .ssh
+ssh-keygen -f id_ed25519_hermes -t ed25519
+```
+
+From your **local workstation**, copy your public key to the VM:
+
+```bash
+ssh-copy-id -i ~/.ssh/id_ed25519_hermes.pub hermes@<VM_IP>
+```
+
+**Verify** you can log in without a password in a new terminal, then create a hardened SSH drop-in config on the VM
+
+```bash
+sudo tee /etc/ssh/sshd_config.d/99-hardening.conf << 'EOF'
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+X11Forwarding no
+EOF
+```
+
+Restart the ssh service
+
+```bash
+sudo service ssh restart
+```
+
+### Install and setup UFW firewall
 
 Install UFW (Uncomplicated FireWall) on your Debian system.
 
@@ -126,7 +162,7 @@ Install UFW (Uncomplicated FireWall) on your Debian system.
 sudo apt install ufw
 ```
 
-Allow ssh access access from internal networks only
+Allow ssh access access from internal networks only, do feel free to change this to suit your circumstances.
 
 ```bash
 sudo ufw allow from 192.168.0.0/16 proto tcp  to any port 22
