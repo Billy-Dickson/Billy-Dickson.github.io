@@ -2,8 +2,8 @@
 title: David J at the Voodoo Rooms
 date: 2026-12-08
 draft: false
-category: Giga and Socials
-tags: gigs and socials
+category: [Giga and Socials]
+tags: [gigs and socials]
 image: 
    path: ../assets/img/posts/2026/2026-12-08-David-J-at-the-Voodoo-Rooms/David_J.webp
 ---
