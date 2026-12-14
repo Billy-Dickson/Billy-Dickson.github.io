@@ -29,7 +29,7 @@ Surprisingly enjoyable foot tapping tunes with interesting lyrics, I'll definate
 
 ### David J (Bauhaus)
 
-I was more into his previous bands, Bauhaus and Love and Rocket, still, I did enjoy the gig and his songs were grand, I particularly loved the David Bowie songs at the end. I would definitely go and see him again if he was performing nearby.
+   I was more into his previous bands, [Bauhaus](https://en.wikipedia.org/wiki/Bauhaus_(band)) and [Love and Rocket](https://en.wikipedia.org/wiki/Love_and_Rockets_(band)), still, I did enjoy the gig and his songs were grand, I particularly loved the David Bowie songs at the end. I would definitely go and see him again if he was performing nearby.
 
 ![David J Setlist](../assets/img/posts/2026/2026-12-08-David-J-at-the-Voodoo-Rooms/David_J_Setlist.webp)_Setlist_
 ![David J](../assets/img/posts/2026/2026-12-08-David-J-at-the-Voodoo-Rooms/David_J_01.webp)_David J_
