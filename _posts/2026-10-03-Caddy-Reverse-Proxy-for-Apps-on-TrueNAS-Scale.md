@@ -35,7 +35,7 @@ We have a bit of work to do before we install Caddy as an app, see the diagram b
 
 ![Valid API token for Caddy](../assets/img/posts/2026/2026-10-03-Caddy-Reverse-Proxy-for-Apps-on-TrueNAS-Scale/Valid_API_Token.webp)
 
-__Take a Note__ of the _Cloudflare API Token_ as you will need it later when setting up TrueNAS.
+__Take a Note__ of the _Cloudflare API Token_ as you will need it later when setting up the Unfi Gateway.
 
 ## Resolve port conflicts and new IP address
 
