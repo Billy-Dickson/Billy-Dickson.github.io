@@ -75,55 +75,10 @@ Unattended-Upgrade::Automatic-Reboot-Time "04:00";
 EOF
 ```
 
-![Automatic Updates](../assets/img/posts/2026/2026-11-13-Installing-a-Debian-LXC/unattended-upgrades.webp)
-
 If you change something, be sure to test it, you can do this with the following command.
 
 ```bash
 sudo unattended-upgrades --dry-run --debug
-```
-
-## Optional Configuration
-
-If you need to make changes to the configuration file. The default configuration file can be found here at */etc/apt/apt.conf.d/50unattendd-upgrades*. Open it with the text editor of your choice (for me it's nano).
-
-```bash
-sudo nano /etc/apt/apt.conf.d/50unattended-upgrades
-```
-
-### Clean-up Unused Packages
-
-Prevent /boot and disk space from filling up with old kernel versions and orphaned dependencies
-
-   ```bash
-   Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
-   Unattended-Upgrade::Remove-Unused-Dependencies "true";
-   ```
-
-### Deleting Unused Dependencies
-
-You can explicitly set up the unattended-upgrades service to remove unused dependencies by changing the *Remove-Unused-Kernel-Packages*, *Remove-New-Unused-Dependencies* and *Remove-Unused-Dependencies* option to true. Remember to remove **//** to uncomment these lines.
-
-```bash
-// Remove unused automatically installed kernel-related packages
-// (kernel images, kernel headers and kernel version locked tools).
-Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
-
-// Do automatic removal of newly unused dependencies after the upgrade
-Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
-
-// Do automatic removal of unused packages after the upgrade
-// (equivalent to apt-get autoremove)
-Unattended-Upgrade::Remove-Unused-Dependencies "true";
-```
-
-### Automatic Reboots
-
-If you want your server to automatically reboot when a kernel or critical system update requires it, schedule it for a low-traffic hour rather than letting it happen immediately
-  
-```bash
-Unattended-Upgrade::Automatic-Reboot "true";
-Unattended-Upgrade::Automatic-Reboot-Time "02:00";
 ```
 
 ## OS Security Hardening
