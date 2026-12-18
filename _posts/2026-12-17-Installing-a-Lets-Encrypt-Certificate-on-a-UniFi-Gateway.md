@@ -83,4 +83,4 @@ Because your gateway is accessed locally, create an internal DNS record pointing
 2. Select it and set it as the __Active__ certificate for the console.
 ![Unifi Console](../assets/img/posts/2026/2026-12-17-Installing-a-Lets-Encrypt-Certificate-on-a-UniFi-Gateway/Unifi-Console.webp)
 
-> __Verification:** Open `https://gateway.stopfaffing.co.uk` in your browser. The connection will load over HTTPS with a valid Let's Encrypt padlock and no browser security warnings.
+> __Verification:__ Open `https://gateway.stopfaffing.co.uk` in your browser. The connection will load over HTTPS with a valid Let's Encrypt padlock and no browser security warnings.

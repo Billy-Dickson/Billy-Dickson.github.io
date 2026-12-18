@@ -58,13 +58,21 @@ The purpose of unattended-upgrades is to keep the computer current with the late
 Install by running the following command.
 
 ```bash
+bash
 sudo apt install -y unattended-upgrades apt-listchanges
+echo "unattended-upgrades unattended-upgrades/enable_auto_updates boolean true" | sudo debconf-set-selections
+sudo dpkg-reconfigure -f noninteractive unattended-upgrades
 ```
 
 Setup and enable automatic upgrades.
 
 ```bash
-sudo dpkg-reconfigure -plow unattended-upgrades
+sudo tee /etc/apt/apt.conf.d/51auto-upgrades-local << 'EOF'
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+EOF
 ```
 
 ![Automatic Updates](../assets/img/posts/2026/2026-11-13-Installing-a-Debian-LXC/unattended-upgrades.webp)
