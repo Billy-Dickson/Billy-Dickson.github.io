@@ -51,7 +51,9 @@ adduser billy
 adduser <username> sudo
 ```
 
-## Install and setup Automatic Updates
+## OS Security Hardening
+
+### Install and Setup Automatic Updates
 
 The purpose of unattended-upgrades is to keep the computer current with the latest security (and other) updates automatically. If you plan to use it, you should have some means to monitor your systems, such as installing the apt-listchanges package and configuring it to send you emails about updates.
 
@@ -75,13 +77,47 @@ Unattended-Upgrade::Automatic-Reboot-Time "04:00";
 EOF
 ```
 
-If you change something, be sure to test it, you can do this with the following command.
+### Verify the package is installed and enabled
+
+Run the following command to check the status of the `unattended-upgrades` service:
 
 ```bash
-sudo unattended-upgrades --dry-run --debug
+sudo systemctl status unattended-upgrades
 ```
 
-## OS Security Hardening
+*Verification:* Look for `active (running)` in green text in the output.
+
+Check the periodic auto-upgrade configuration
+Confirm that Debian is actually set to trigger the upgrades automatically by viewing the APT periodic configuration file:
+
+```bash
+cat /etc/apt/apt.conf.d/20auto-upgrades
+```
+
+*Verification:* You should see both `APT::Periodic::Update-Package-Lists "1";` and `APT::Periodic::Unattended-Upgrade "1";` (the `"1"` means it runs daily).
+
+```bash
+sudo unattended-upgrade --dry-run --debug
+```
+
+Check the actual logs
+To confirm that automated runs are happening in the background over time, check the dedicated log file:
+
+```bash
+sudo cat /var/log/unattended-upgrades/unattended-upgrades.log
+```
+
+*Verification:* You should see timestamped entries showing `INFO Starting unattended upgrades script` along with lists of checked repositories and upgraded packages (or `No packages found that can be upgraded unattended`).
+
+### Confirm the systemd timer is active
+
+Debian uses systemd timers to schedule the daily APT runs. Check that the timers are scheduled:
+
+```bash
+systemctl list-timers --all | grep apt-daily
+```
+
+*Verification:* You should see both `apt-daily.timer` and `apt-daily-upgrade.timer` listed with a future timestamp under the `NEXT` column.
 
 ### Enforce SSH Key Authentication
 
