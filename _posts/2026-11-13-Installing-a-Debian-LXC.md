@@ -61,7 +61,13 @@ Install by running the following command.
 
 ```bash
 bash
+```
+
+```bash
 sudo apt install -y unattended-upgrades apt-listchanges
+```
+
+```bash
 echo "unattended-upgrades unattended-upgrades/enable_auto_updates boolean true" | sudo debconf-set-selections
 sudo dpkg-reconfigure -f noninteractive unattended-upgrades
 ```
